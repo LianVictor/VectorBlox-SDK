@@ -1399,6 +1399,7 @@ def quantize_two_math_block(
         effective_output_scale = effective_output_scale * len(bias_data)
 
     for bias, scale in zip(bias_data, effective_output_scale):
+        bias = int(bias)
         # COMPILER ##################
         max_val = (int30max + bias) * scale + output_offset
         min_val = (int30min + bias) * scale + output_offset

@@ -3,7 +3,7 @@
 
 
 # install dependencies
-if grep -iEq "ubuntu 20.04|ubuntu 22.04|ubuntu 24.04" /etc/issue
+if grep -iEq "ubuntu 20.04|ubuntu 22.04|ubuntu 24.04|ubuntu 26.04" /etc/issue
 then
     sudo apt update
     sudo DEBIAN_FRONTEND=noninteractive apt install -y \

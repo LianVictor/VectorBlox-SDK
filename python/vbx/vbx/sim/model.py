@@ -11,7 +11,7 @@ def Fletcher32(data):
     data_bytes = data.tobytes()
     if len(data_bytes) % 2:
         data_bytes += b'\x00'
-    data = np.frombuffer(data_bytes,dtype=np.uint16)
+    data = np.frombuffer(data_bytes,dtype=np.uint16).astype(np.int64)
     datalen = len(data)
     c0 = 0
     c1 = 0

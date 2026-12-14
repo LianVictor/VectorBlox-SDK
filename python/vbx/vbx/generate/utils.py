@@ -361,7 +361,7 @@ MAP_TF_TO_NUMPY_TYPE = {
     tf.int16: np.int16,
     tf.int64: np.int64,
     tf.bool: np.bool_,
-    tf.string: np.string_,
+    tf.string: np.bytes_,
 }
 
 
@@ -390,7 +390,7 @@ def create_tensor_data(dtype, shape, min_value=-100, max_value=100, int8_range=F
         value = np.array(arr_inc).reshape(shape)
   elif dtype == tf.bool:
     value = np.random.choice([True, False], size=shape)
-  elif dtype == np.string_:
+  elif dtype == np.bytes_:
     # Not the best strings, but they will do for some basic testing.
     letters = list(string.ascii_uppercase)
     return np.random.choice(letters, size=shape).astype(dtype)
